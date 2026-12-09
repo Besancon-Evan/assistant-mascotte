@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1e2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Mochi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="nom">Mochi</h1>
+    <div class="actions">
+      <button id="btn-voix" type="button" title="Lecture à voix haute" aria-pressed="false">🔇</button>
+      <button id="btn-reglages" type="button" title="Réglages">⚙️</button>
+    </div>
+  </header>
+
+  <section id="scene">
+    <img id="avatar" src="mascotte/neutre.svg" alt="Avatar de l'assistant" draggable="false">
+  </section>
+
+  <main id="historique" aria-live="polite"></main>
+
+  <form id="form" autocomplete="off">
+    <button id="btn-micro" type="button" title="Parler" hidden>🎤</button>
+    <input id="saisie" type="text" placeholder="Pose-moi une question…" enterkeyhint="send" autocomplete="off">
+    <button id="btn-envoyer" type="submit">Envoyer</button>
+  </form>
+
+  <dialog id="reglages">
+    <form method="dialog" id="form-reglages">
+      <h2>Réglages</h2>
+      <label>Adresse du worker
+        <input id="r-url" type="url" placeholder="https://mascotte-assistant.xxx.workers.dev" required>
+      </label>
+      <label>Jeton d'accès
+        <input id="r-token" type="password" placeholder="Le APP_TOKEN que tu as défini" autocomplete="off" required>
+      </label>
+      <label class="ligne">
+        <input id="r-voix" type="checkbox"> Lire les réponses à voix haute
+      </label>
+      <p class="aide">Ces informations restent sur cet appareil (stockage local du navigateur).</p>
+      <div class="boutons">
+        <button type="button" id="r-effacer" class="danger">Effacer la conversation</button>
+        <button type="button" id="r-annuler">Annuler</button>
+        <button type="submit" id="r-ok">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

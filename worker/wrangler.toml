@@ -1,0 +1,23 @@
+name = "mascotte-assistant"
+main = "index.js"
+compatibility_date = "2025-06-01"
+
+# Permet d'importer personnalite.md comme du texte dans index.js
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+[vars]
+# L'adresse de ta PWA SANS chemin, ex. https://monpseudo.github.io
+ALLOWED_ORIGIN = "https://TON-PSEUDO.github.io"
+# Dépôt GitHub PRIVÉ qui contient tes notes (voir README)
+NOTES_REPO = "TON-PSEUDO/mes-notes"
+NOTES_PATH = "notes"
+TIMEZONE = "Europe/Paris"
+MODEL = "claude-sonnet-5-5"
+
+# Les secrets ne se mettent PAS ici. Ils se définissent avec :
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put APP_TOKEN
+#   npx wrangler secret put GITHUB_TOKEN   (optionnel : notes et mémoire)

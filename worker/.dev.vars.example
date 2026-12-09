@@ -1,0 +1,4 @@
+# Copie ce fichier en ".dev.vars" pour tester en local avec : npx wrangler dev
+ANTHROPIC_API_KEY=sk-ant-...
+APP_TOKEN=un-long-mot-de-passe-aleatoire
+GITHUB_TOKEN=
